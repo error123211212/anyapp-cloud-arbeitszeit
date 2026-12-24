@@ -1,4 +1,3 @@
-*** End Patch
 package de.anyapp.arbeitszeit
 
 import androidx.compose.foundation.layout.*
