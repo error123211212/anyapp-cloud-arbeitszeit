@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Arbeitszeit</string>
+    <string name="app_name">My Android App</string>
+    <string name="title_text">Welcome! Tap the button below 👇</string>
+    <string name="initial_counter">Taps: 0</string>
+    <string name="tap_button">TAP ME!</string>
+    <string name="reset_button">Reset</string>
+    <!-- Format string with one placeholder (%1$d = integer) -->
+    <string name="counter_format">Taps: %1$d</string>
 </resources>

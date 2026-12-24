@@ -1,72 +1,92 @@
-# Arbeitszeit
+# My Android App 📱
 
-Native Android-Anwendung zur persönlichen Arbeitszeiterfassung mit Kotlin, Jetpack Compose und Room.
+A simple Android app that builds into an APK **for free** using GitHub Actions — no Android Studio needed!
 
-## Inhalt
+## What the App Does
 
-- Startseite mit Arbeitsbeginn, Pause und Feierabend
-- Mehrere Arbeitsblöcke und Pausen pro Tag
-- Nachtschichtmodus, Sollstunden und individuelle Sollzeiten
-- NRW-Feiertage
-- Urlaub, Krankheit und Freizeitausgleich
-- Änderungshistorie für jede Korrektur
-- CSV-, XLSX- und PDF-Export
-- lokale JSON-Vollsicherung inklusive Originaldaten und Historie
-- optionaler Firebase/Firestore-Sync
-- WorkManager-Erinnerungen
+A simple "Tap Counter":
+- Shows a welcome message
+- Counts how many times you tap the button
+- Has a Reset button
 
-Die lokale Room-Datenbank ist die primäre Datenquelle. Cloud-Daten werden nur mit eindeutigem Revision-Key synchronisiert; Konflikte werden mit einem letzten Änderungszeitpunkt aufgelöst. Die Cloud wird nie stillschweigend als lokale Löschquelle verwendet.
+Great as a starter template — easy to modify and learn from.
 
-## Voraussetzungen
+---
 
-- Android Studio Ladybug oder neuer
-- JDK 17
-- Android SDK 35
-- Ein Emulator oder Gerät mit Android 8.0 (API 26) oder neuer
+## 🚀 How to Build the APK (3 Steps)
 
-## Build
+### Step 1: Create a GitHub Repository
+1. Go to [github.com/new](https://github.com/new)
+2. Repository name: `my-android-app` (or anything you like)
+3. Choose **Public** ✅ (so builds are free)
+4. Click **"Create repository"**
 
-```bash
-./gradlew assembleDebug
-./gradlew test
-./gradlew connectedAndroidTest
-./gradlew assembleRelease
+### Step 2: Upload These Files
+Either:
+- **Easy (web):** On the new repo page, click "uploading an existing file" → drag the entire `my-android-app` folder contents
+- **Command line:**
+  ```bash
+  cd my-android-app
+  git init
+  git add .
+  git commit -m "first commit"
+  git branch -M main
+  git remote add origin https://github.com/YOUR_USERNAME/my-android-app.git
+  git push -u origin main
+  ```
+
+### Step 3: Get Your APK
+1. Go to your repo → **"Actions"** tab
+2. Wait for the build to finish (5-10 minutes) ☕
+3. Click the green ✅ workflow run
+4. Scroll to the bottom → **"Artifacts"** section
+5. Click **`app-debug`** to download a ZIP file
+6. Unzip it → you'll find **`app-debug.apk`**
+7. Transfer the APK to your Android phone (USB / email / cloud)
+8. Tap the APK file on your phone to install
+9. If prompted, allow **"Install from unknown sources"**
+
+🎉 **Done!** Your app is installed!
+
+---
+
+## 🛠️ How to Modify the App
+
+| Want to change... | Edit this file |
+|-------------------|----------------|
+| Button text / labels | `app/src/main/res/values/strings.xml` |
+| Colors / theme | `app/src/main/res/values/themes.xml` |
+| App behavior | `app/src/main/java/com/example/myapp/MainActivity.kt` |
+| App layout | `app/src/main/res/layout/activity_main.xml` |
+
+After editing, push your changes to GitHub — a new APK builds automatically!
+
+---
+
+## 📁 Project Structure
+
+```
+my-android-app/
+├── .github/workflows/build.yml    ← GitHub Actions build script
+├── app/
+│   ├── build.gradle.kts           ← App-level Gradle config
+│   └── src/main/
+│       ├── AndroidManifest.xml
+│       ├── java/com/example/myapp/MainActivity.kt
+│       └── res/
+│           ├── layout/activity_main.xml
+│           └── values/strings.xml, themes.xml, colors.xml
+├── build.gradle.kts               ← Root Gradle config
+├── settings.gradle.kts
+├── gradle.properties
+└── README.md
 ```
 
-Das Debug-APK liegt unter `app/build/outputs/apk/debug/app-debug.apk`.
+---
 
-## Signierte Release-APK
+## 💡 Tips
 
-Keystore einmalig erstellen:
-
-```bash
-keytool -genkeypair -v -keystore arbeitszeit-release.jks \
-  -storetype PKCS12 -alias arbeitszeit -keyalg RSA -keysize 3072 -validity 10000
-```
-
-Build mit Umgebungsvariablen:
-
-```bash
-export ANDROID_KEYSTORE=/absolute/path/arbeitszeit-release.jks
-export ANDROID_KEYSTORE_PASSWORD='...'
-export ANDROID_KEY_ALIAS='arbeitszeit'
-export ANDROID_KEY_PASSWORD='...'
-./gradlew clean assembleRelease
-```
-
-Die signierte Datei liegt unter `app/build/outputs/apk/release/app-release.apk`. Keystore und Passwörter niemals ins Repository eintragen.
-
-## Firebase optional
-
-Ohne Firebase funktioniert die App vollständig offline. Für Google-Anmeldung und Firestore:
-
-1. Firebase-Projekt erstellen und Android-App mit Paketname `de.anyapp.arbeitszeit` registrieren.
-2. `google-services.json` in `app/` legen.
-3. In `app/build.gradle.kts` das Plugin `com.google.gms.google-services` aktivieren.
-4. Google Authentication und Firestore in Firebase freischalten.
-
-Spark bleibt das kostenlose Starttarifniveau; die App ändert Tarife niemals automatisch.
-
-## Zeitzonen und Berechnung
-
-Alle gespeicherten Zeitpunkte sind `Instant`/Epoch-Zeitpunkte. Die Darstellung erfolgt in `Europe/Berlin`. Pausen werden nur aus echten Pausenbuchungen berechnet und nie erfunden. Nachtintervalle können getrennt oder dem Starttag zugeordnet ausgewertet werden. Sommer-/Winterzeit wird über echte Instant-Dauern behandelt.
+- **First build takes longer** (~10 min) because Gradle downloads everything. Subsequent builds are faster (~3-5 min).
+- **Custom icon**: Add your icon files to `app/src/main/res/mipmap-*/` to replace the default Android icon.
+- **Release APK**: To build a signed release APK, see Android's [signing guide](https://developer.android.com/studio/publish/app-signing).
+- **Privacy**: Since this is a public repo, don't commit API keys or secrets. Use a private repo if you need that (you still get 2,000 free build minutes/month).
