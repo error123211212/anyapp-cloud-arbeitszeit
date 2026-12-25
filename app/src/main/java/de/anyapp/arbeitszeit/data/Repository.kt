@@ -1,6 +1,7 @@
 package de.anyapp.arbeitszeit.data
 
 import android.content.Context
+import androidx.room.withTransaction
 import de.anyapp.arbeitszeit.data.local.*
 import de.anyapp.arbeitszeit.domain.*
 import kotlinx.coroutines.flow.Flow
@@ -67,7 +68,7 @@ class Repository(private val db: AppDatabase) {
     suspend fun rawCorrections(): List<CorrectionEntity> = db.corrections().getAll()
     suspend fun rawAbsences(): List<AbsenceEntity> = db.absences().getAll()
     suspend fun restoreBackup(document: BackupDocument) {
-        androidx.room.withTransaction(db) {
+        withTransaction(db) {
             db.clearAllTables()
             document.bookings.forEach { db.bookings().insert(it.copy(id = 0)) }
             document.corrections.forEach { db.corrections().insert(it.copy(id = 0)) }
