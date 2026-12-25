@@ -68,7 +68,7 @@ class Repository(private val db: AppDatabase) {
     suspend fun rawCorrections(): List<CorrectionEntity> = db.corrections().getAll()
     suspend fun rawAbsences(): List<AbsenceEntity> = db.absences().getAll()
     suspend fun restoreBackup(document: BackupDocument) {
-        withTransaction(db) {
+        db.withTransaction {
             db.clearAllTables()
             document.bookings.forEach { db.bookings().insert(it.copy(id = 0)) }
             document.corrections.forEach { db.corrections().insert(it.copy(id = 0)) }
